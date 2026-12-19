@@ -67,8 +67,8 @@ title('process', 'How We Work', 'Three simple steps, no jargon');
 title('stack', 'Our Toolkit', 'Built for speed, motion &amp; accessibility');
 
 // ---------- stats ----------
-const stats = [['9', 'live projects'], ['EN + NE', 'bilingual builds'], ['Mobile', 'first on every site']];
-write('stats.svg', svg(1200, 200, '9 live projects, English and Nepali bilingual builds, mobile first on every site',
+const stats = [['7', 'live projects'], ['EN + NE', 'bilingual builds'], ['Mobile', 'first on every site']];
+write('stats.svg', svg(1200, 200, '7 live projects, English and Nepali bilingual builds, mobile first on every site',
   stats.map(([big, small], i) => `<g transform="translate(${20 + i * 394} 10)">${panel(372, 180, 22)}<text x="186" y="98" text-anchor="middle" ${font} font-size="76" font-weight="800" fill="url(#g)">${big}</text><text x="186" y="150" text-anchor="middle" ${font} font-size="30" font-weight="600" fill="#fff">${small}</text></g>`).join('')));
 
 // ---------- why ----------
@@ -78,15 +78,13 @@ write('why.svg', svg(1200, 290, 'Clear, polished, mobile-ready websites',
 
 // ---------- project cards ----------
 const projects = [
-  ['hotel', 'Hotel Hera Lodge', 'Hotel · Kathmandu', 'Official website of a hotel in Tilganga, Kathmandu.', ['Next.js 16', 'React 19'], '#2EBD74'],
+  ['hotel', 'Hotel Hera Lodge', 'Hotel · Kathmandu', 'Official website of a hotel in Tilganga, Kathmandu.', ['Next.js 16', 'React 19', 'TypeScript'], '#2EBD74'],
   ['reservations', 'HHL Reservations', 'Guest bookings', 'Online guest reservations for Hotel Hera Lodge.', ['Next.js', 'PWA', 'Apps Script'], '#B5D86A'],
-  ['imperial', 'Imperial Law', 'Law firm · Kathmandu', 'Bilingual English / Nepali redesign of a law firm site.', ['Next.js 16', 'React 19', 'Tailwind 4'], '#3DE08A'],
-  ['murshida', 'Murshida Portfolio', 'Portfolio · Astrology', 'Calm, elegant portfolio redesign with fast static output.', ['Astro', 'React', 'Tailwind'], '#2FE0B0'],
-  ['makura', 'Makura Creations', 'Creative studio', 'Cinematic redesign driven by scroll motion and 3D.', ['Next.js', 'GSAP', 'Three.js'], '#9BE564'],
+  ['teamredesign', 'Team Redesign', 'Redesign studio', 'Our own site: we redesign confusing websites, in plain words.', ['Next.js 16', 'React 19', 'TypeScript'], '#6EE7A8'],
+  ['foldline', 'Foldline Studio', 'Sample project', 'A fictitious web design studio site, built as a sample.', ['Next.js 16', 'Tailwind 4'], '#3DE08A'],
+  ['shiftline', 'Shiftline', 'Hospitality tool', 'Phone-friendly opening and closing checklists with PDF reports.', ['Next.js', 'React', 'TypeScript'], '#9BE564'],
   ['pragati', 'Digital Pragati', 'Lead generation', 'Lead-gen sites for Nepali businesses in Australia and Nepal.', ['Next.js', 'Static site', 'Backend'], '#E2FF7A'],
   ['sitebazaar', 'SiteBazaar', 'Marketplace', 'A website marketplace styled like an auction house.', ['Next.js', 'shadcn/ui', 'GSAP'], '#6EE7A8'],
-  ['foldline', 'Foldline Studio', 'Sample project', 'A fictitious web design studio site, built as a sample.', ['Next.js 16', 'Tailwind 4'], '#3DE08A'],
-  ['shiftline', 'Shiftline', 'Hospitality tool', 'Phone-friendly opening and closing checklists with PDF reports.', ['Next.js', 'React', 'PWA'], '#9BE564'],
 ];
 const CH = 340;
 projects.forEach(([id, n, k, d, tags, c], i) => {
