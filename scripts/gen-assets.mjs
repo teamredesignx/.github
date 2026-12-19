@@ -28,7 +28,7 @@ const panel = (w, h, r = 22, stroke = '#2EBD74') => `<rect x=".75" y=".75" width
 // ---------- header ----------
 // Animated logo (built by scripts/build-logo.py) is embedded so the hero stays a single image.
 const logoGif = fs.readFileSync(out + 'logo-hero.gif').toString('base64');
-write('header.svg', svg(1200, 420, 'Team Redesign: we redesign and architect websites', `
+write('header.svg', svg(1200, 420, 'Team Redesign: we redesign confusing websites', `
 <clipPath id="r"><rect width="1200" height="420" rx="22"/></clipPath>
 <g clip-path="url(#r)"><rect width="1200" height="420" fill="url(#bg)"/>
 <g filter="url(#b)">
@@ -46,14 +46,14 @@ write('header.svg', svg(1200, 420, 'Team Redesign: we redesign and architect web
 <clipPath id="lc"><rect x="70" y="110" width="660" height="189" rx="24"/></clipPath>
 <image href="data:image/gif;base64,${logoGif}" x="70" y="110" width="660" height="189" clip-path="url(#lc)" preserveAspectRatio="xMidYMid slice"/>
 <rect x="70.75" y="110.75" width="658.5" height="187.5" rx="24" fill="none" stroke="#3DE08A" stroke-opacity=".45" stroke-width="1.5"/>
-<text x="70" y="352" ${font} font-size="38" font-weight="600" fill="#fff">We redesign and architect websites.</text>
+<text x="70" y="352" ${font} font-size="38" font-weight="600" fill="#fff">We redesign confusing websites.</text>
 <text x="70" y="394" ${mono} font-size="24" fill="#E2FF7A">Next.js · React · TypeScript · Tailwind · GSAP</text></g>
 <rect x=".75" y=".75" width="1198.5" height="418.5" rx="22" fill="none" stroke="#2EBD74" stroke-opacity=".35" stroke-width="1.5"/>`));
 
 write('divider.svg', `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="20" viewBox="0 0 1200 20" role="presentation"><defs><linearGradient id="l" x1="0" x2="1"><stop offset="0" stop-color="#2EBD74" stop-opacity="0"/><stop offset=".5" stop-color="#2EBD74"/><stop offset="1" stop-color="#2EBD74" stop-opacity="0"/></linearGradient></defs><rect y="9" width="1200" height="2" fill="url(#l)"/><circle cy="10" r="4" fill="#B5D86A"><animate attributeName="cx" values="0;1200" dur="6s" repeatCount="indefinite"/></circle></svg>`);
 
 // ---------- rotating tagline ----------
-const lines = ['Slow site? We make it fast.', 'Dated design? We make it unforgettable.', 'Messy structure? We architect it clean.', 'Redesigns that turn visitors into customers.'];
+const lines = ['Confusing website? We make it clear.', 'Slow to open? We make it fast.', 'Hard to use on a phone? We fix that.', 'Send us your link. We do the rest.'];
 write('tagline.svg', svg(1200, 110, lines.join(' '), `${panel(1200, 110, 18)}
 ${lines.map((l, i) => `<text x="600" y="70" text-anchor="middle" ${mono} font-size="36" font-weight="700" fill="#fff" opacity="${i === 0 ? 1 : 0}"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;${(i / 4).toFixed(3)};${(i / 4 + 0.03).toFixed(3)};${(i / 4 + 0.22).toFixed(3)};${(i / 4 + 0.25).toFixed(3)};1" dur="12s" repeatCount="indefinite"/>${l}</text>`).join('')}`));
 
@@ -62,27 +62,31 @@ const title = (id, t, sub) => write(`t-${id}.svg`, svg(1200, 130, t, `${panel(12
 <text x="600" y="62" text-anchor="middle" ${font} font-size="58" font-weight="800" fill="url(#g)">${t}</text>
 <text x="600" y="108" text-anchor="middle" ${font} font-size="30" font-weight="600" fill="#E2FF7A">${sub}</text>`));
 title('why', 'Why Teams Pick Us', 'Three things we obsess over');
-title('work', 'Selected Redesigns', 'Live, open source and shipped');
-title('process', 'How We Work', 'From first audit to launch day');
+title('work', 'Recent Work', 'Live sites and apps we have shipped');
+title('process', 'How We Work', 'Three simple steps, no jargon');
 title('stack', 'Our Toolkit', 'Built for speed, motion &amp; accessibility');
 
 // ---------- stats ----------
-const stats = [['5', 'live redesigns'], ['EN + NE', 'bilingual builds'], ['100%', 'open source']];
-write('stats.svg', svg(1200, 200, '5 live redesigns, English and Nepali bilingual builds, 100 percent open source',
+const stats = [['9', 'live projects'], ['EN + NE', 'bilingual builds'], ['Mobile', 'first on every site']];
+write('stats.svg', svg(1200, 200, '9 live projects, English and Nepali bilingual builds, mobile first on every site',
   stats.map(([big, small], i) => `<g transform="translate(${20 + i * 394} 10)">${panel(372, 180, 22)}<text x="186" y="98" text-anchor="middle" ${font} font-size="76" font-weight="800" fill="url(#g)">${big}</text><text x="186" y="150" text-anchor="middle" ${font} font-size="30" font-weight="600" fill="#fff">${small}</text></g>`).join('')));
 
 // ---------- why ----------
-const why = [['Faster', 'Pages that load in a blink, so visitors stay.', '#3DE08A'], ['Clearer', 'Structure and copy that guide people to act.', '#2FE0B0'], ['Memorable', 'Motion and design nobody mistakes for a template.', '#E2FF7A']];
-write('why.svg', svg(1200, 290, 'Faster, clearer, memorable websites',
+const why = [['Clear', 'Plain words that say what you do and who you help.', '#3DE08A'], ['Polished', 'A modern design that matches your business.', '#2FE0B0'], ['Mobile-ready', 'Big buttons, short forms and quick to open.', '#E2FF7A']];
+write('why.svg', svg(1200, 290, 'Clear, polished, mobile-ready websites',
   why.map(([t, d, c], i) => `<g transform="translate(${20 + i * 394} 10)">${panel(372, 270, 22, c)}<rect x="30" y="32" width="56" height="7" rx="3.5" fill="${c}"/><text x="30" y="106" ${font} font-size="50" font-weight="800" fill="#fff">${t}</text>${wrap(d, 24).map((l, j) => `<text x="30" y="${156 + j * 38}" ${font} font-size="27" fill="#fff">${l}</text>`).join('')}</g>`).join('')));
 
 // ---------- project cards ----------
 const projects = [
+  ['hotel', 'Hotel Hera Lodge', 'Hotel · Kathmandu', 'Official website of a hotel in Tilganga, Kathmandu.', ['Next.js 16', 'React 19'], '#2EBD74'],
+  ['reservations', 'HHL Reservations', 'Guest bookings', 'Online guest reservations for Hotel Hera Lodge.', ['Next.js', 'PWA', 'Apps Script'], '#B5D86A'],
   ['imperial', 'Imperial Law', 'Law firm · Kathmandu', 'Bilingual English / Nepali redesign of a law firm site.', ['Next.js 16', 'React 19', 'Tailwind 4'], '#3DE08A'],
   ['murshida', 'Murshida Portfolio', 'Portfolio · Astrology', 'Calm, elegant portfolio redesign with fast static output.', ['Astro', 'React', 'Tailwind'], '#2FE0B0'],
   ['makura', 'Makura Creations', 'Creative studio', 'Cinematic redesign driven by scroll motion and 3D.', ['Next.js', 'GSAP', 'Three.js'], '#9BE564'],
   ['pragati', 'Digital Pragati', 'Lead generation', 'Lead-gen sites for Nepali businesses in Australia and Nepal.', ['Next.js', 'Static site', 'Backend'], '#E2FF7A'],
   ['sitebazaar', 'SiteBazaar', 'Marketplace', 'A website marketplace styled like an auction house.', ['Next.js', 'shadcn/ui', 'GSAP'], '#6EE7A8'],
+  ['foldline', 'Foldline Studio', 'Sample project', 'A fictitious web design studio site, built as a sample.', ['Next.js 16', 'Tailwind 4'], '#3DE08A'],
+  ['shiftline', 'Shiftline', 'Hospitality tool', 'Phone-friendly opening and closing checklists with PDF reports.', ['Next.js', 'React', 'PWA'], '#9BE564'],
 ];
 const CH = 340;
 projects.forEach(([id, n, k, d, tags, c], i) => {
@@ -113,14 +117,13 @@ write('p-next.svg', svg(560, CH, 'Your site is next', `<clipPath id="r"><rect wi
 
 // ---------- process ----------
 const steps = [
-  ['01', 'Audit', 'Find what hurts', 'speed and conversion'],
-  ['02', 'Architect', 'Plan content, flows', 'and components'],
-  ['03', 'Design', 'Craft a bold,', 'accessible look'],
-  ['04', 'Launch', 'Ship fast, with', 'motion that earns it'],
+  ['01', 'Send', 'Email us your link', 'and what bothers you'],
+  ['02', 'Redesign', 'We find what is confusing', 'and rebuild it clearly'],
+  ['03', 'Go live', 'We put it online and', 'check it all works'],
 ];
-write('process.svg', svg(1200, 290, 'Process: Audit, Architect, Design, Build and Launch', `${panel(1200, 290)}
-<line x1="150" y1="64" x2="1050" y2="64" stroke="#3DE08A" stroke-opacity=".5" stroke-width="2" stroke-dasharray="4 8"><animate attributeName="stroke-dashoffset" from="0" to="-48" dur="4s" repeatCount="indefinite"/></line>
-${steps.map(([n, t, a, b], i) => { const cx = 150 + i * 300; return `<circle cx="${cx}" cy="64" r="36" fill="#03120A" stroke="#3DE08A" stroke-width="2.5"/><text x="${cx}" y="73" text-anchor="middle" ${mono} font-size="26" font-weight="700" fill="#E2FF7A">${n}</text><text x="${cx}" y="147" text-anchor="middle" ${font} font-size="38" font-weight="800" fill="#fff">${t}</text><text x="${cx}" y="195" text-anchor="middle" ${font} font-size="26" fill="#fff">${a}</text><text x="${cx}" y="231" text-anchor="middle" ${font} font-size="26" fill="#fff">${b}</text>`; }).join('')}`));
+write('process.svg', svg(1200, 290, 'Process: send us your link, we redesign it, your new site goes live', `${panel(1200, 290)}
+<line x1="200" y1="64" x2="1000" y2="64" stroke="#3DE08A" stroke-opacity=".5" stroke-width="2" stroke-dasharray="4 8"><animate attributeName="stroke-dashoffset" from="0" to="-48" dur="4s" repeatCount="indefinite"/></line>
+${steps.map(([n, t, a, b], i) => { const cx = 200 + i * 400; return `<circle cx="${cx}" cy="64" r="36" fill="#03120A" stroke="#3DE08A" stroke-width="2.5"/><text x="${cx}" y="73" text-anchor="middle" ${mono} font-size="26" font-weight="700" fill="#E2FF7A">${n}</text><text x="${cx}" y="147" text-anchor="middle" ${font} font-size="38" font-weight="800" fill="#fff">${t}</text><text x="${cx}" y="195" text-anchor="middle" ${font} font-size="26" fill="#fff">${a}</text><text x="${cx}" y="231" text-anchor="middle" ${font} font-size="26" fill="#fff">${b}</text>`; }).join('')}`));
 
 // ---------- stack (two rows) ----------
 const rows = [['Next.js', 'React', 'TypeScript', 'Tailwind'], ['GSAP', 'Three.js', 'Astro', 'Vercel']];

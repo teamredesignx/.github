@@ -4,4 +4,4 @@
 <filter id="b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="55"/></filter>
 <pattern id="d" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#fff" fill-opacity=".09"/></pattern></defs><rect x=".75" y=".75" width="1198.5" height="128.5" rx="18" fill="none" stroke="#2EBD74" stroke-opacity=".5" stroke-width="1.5"/>
 <text x="600" y="62" text-anchor="middle" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="58" font-weight="800" fill="url(#g)">How We Work</text>
-<text x="600" y="108" text-anchor="middle" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="30" font-weight="600" fill="#E2FF7A">From first audit to launch day</text></svg>
+<text x="600" y="108" text-anchor="middle" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="30" font-weight="600" fill="#E2FF7A">Three simple steps, no jargon</text></svg>
