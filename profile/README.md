@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/teamredesignx/.github/main/assets/header.svg?v=4" width="100%" alt="Team Redesign: we redesign confusing websites" />
+  <img src="https://raw.githubusercontent.com/teamredesignx/.github/main/assets/hero.svg" width="100%" alt="Team Redesign: we redesign confusing websites" />
 </p>
 
 <p align="center">
@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/teamredesignx/.github/main/assets/tagline-light.svg?v=4" /><img src="https://raw.githubusercontent.com/teamredesignx/.github/main/assets/tagline.svg?v=4" width="100%" alt="Confusing website? We make it clear. Slow to open? We make it fast. Hard to use on a phone? We fix that." /></picture>
+  <picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/teamredesignx/.github/main/assets/tagline2-light.svg" /><img src="https://raw.githubusercontent.com/teamredesignx/.github/main/assets/tagline2.svg" width="100%" alt="Confusing website? We make it clear. Slow to open? We make it fast. Hard to use on a phone? We fix that." /></picture>
 </p>
 
 <p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/teamredesignx/.github/main/assets/divider-light.svg?v=4" /><img src="https://raw.githubusercontent.com/teamredesignx/.github/main/assets/divider.svg?v=4" width="100%" alt="" /></picture></p>

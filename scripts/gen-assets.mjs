@@ -27,35 +27,15 @@ const panel = (w, h, r = 22, stroke = '#2EBD74') => `<rect x=".75" y=".75" width
 
 // ---------- header ----------
 // Animated logo (built by scripts/build-logo.py) is embedded so the hero stays a single image.
+import { heroBanner, taglineBanner } from './hero.mjs';
 const logoGif = fs.readFileSync(out + 'logo-hero.gif').toString('base64');
-write('header.svg', svg(1200, 420, 'Team Redesign: we redesign confusing websites', `
-<clipPath id="r"><rect width="1200" height="420" rx="22"/></clipPath>
-<g clip-path="url(#r)"><rect width="1200" height="420" fill="url(#bg)"/>
-<g filter="url(#b)">
-<ellipse cx="200" cy="120" rx="240" ry="120" fill="#2EBD74" fill-opacity=".3"><animateTransform attributeName="transform" type="translate" values="0 0;180 40;60 -20;0 0" dur="16s" repeatCount="indefinite"/></ellipse>
-<ellipse cx="640" cy="380" rx="270" ry="110" fill="#1A9E7C" fill-opacity=".32"><animateTransform attributeName="transform" type="translate" values="0 0;-160 -50;120 -20;0 0" dur="19s" repeatCount="indefinite"/></ellipse>
-<ellipse cx="1040" cy="90" rx="220" ry="120" fill="#6FAE3B" fill-opacity=".25"><animateTransform attributeName="transform" type="translate" values="0 0;-140 60;40 90;0 0" dur="14s" repeatCount="indefinite"/></ellipse></g>
-<rect width="1200" height="420" fill="url(#d)"/>
-<g transform="translate(1040 210)" fill="none" stroke="#fff" stroke-opacity=".18"><circle r="64"/><circle r="108" stroke-dasharray="3 9"/><circle r="150" stroke-opacity=".1"/>
-<g><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="24s" repeatCount="indefinite"/><circle cx="108" r="7" fill="#2EBD74" stroke="none"/></g>
-<g><animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="34s" repeatCount="indefinite"/><circle cx="150" r="6" fill="#B5D86A" stroke="none"/></g></g>
-<g transform="translate(70 44)">
-<rect width="230" height="46" rx="23" fill="#2EBD74" fill-opacity=".16" stroke="#2EBD74" stroke-opacity=".7"/>
-<circle cx="24" cy="23" r="6" fill="#3DE08A"><animate attributeName="opacity" values="1;.2;1" dur="2s" repeatCount="indefinite"/></circle>
-<text x="46" y="31" ${mono} font-size="22" font-weight="700" fill="#E2FF7A" letter-spacing="2">WEB STUDIO</text></g>
-<clipPath id="lc"><rect x="70" y="110" width="660" height="189" rx="24"/></clipPath>
-<image href="data:image/gif;base64,${logoGif}" x="70" y="110" width="660" height="189" clip-path="url(#lc)" preserveAspectRatio="xMidYMid slice"/>
-<rect x="70.75" y="110.75" width="658.5" height="187.5" rx="24" fill="none" stroke="#3DE08A" stroke-opacity=".45" stroke-width="1.5"/>
-<text x="70" y="352" ${font} font-size="38" font-weight="600" fill="#fff">We redesign confusing websites.</text>
-<text x="70" y="394" ${mono} font-size="24" fill="#E2FF7A">Next.js · React · TypeScript · Tailwind · GSAP</text></g>
-<rect x=".75" y=".75" width="1198.5" height="418.5" rx="22" fill="none" stroke="#2EBD74" stroke-opacity=".35" stroke-width="1.5"/>`));
+write('hero.svg', heroBanner({ svg, font, mono, logoGif }));
 
 write('divider.svg', `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="20" viewBox="0 0 1200 20" role="presentation"><defs><linearGradient id="l" x1="0" x2="1"><stop offset="0" stop-color="#2EBD74" stop-opacity="0"/><stop offset=".5" stop-color="#2EBD74"/><stop offset="1" stop-color="#2EBD74" stop-opacity="0"/></linearGradient></defs><rect y="9" width="1200" height="2" fill="url(#l)"/><circle cy="10" r="4" fill="#B5D86A"><animate attributeName="cx" values="0;1200" dur="6s" repeatCount="indefinite"/></circle></svg>`);
 
 // ---------- rotating tagline ----------
-const lines = ['Confusing website? We make it clear.', 'Slow to open? We make it fast.', 'Hard to use on a phone? We fix that.', 'Send us your link. We do the rest.'];
-write('tagline.svg', svg(1200, 110, lines.join(' '), `${panel(1200, 110, 18)}
-${lines.map((l, i) => `<text x="600" y="70" text-anchor="middle" ${mono} font-size="36" font-weight="700" fill="#fff" opacity="${i === 0 ? 1 : 0}"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;${(i / 4).toFixed(3)};${(i / 4 + 0.03).toFixed(3)};${(i / 4 + 0.22).toFixed(3)};${(i / 4 + 0.25).toFixed(3)};1" dur="12s" repeatCount="indefinite"/>${l}</text>`).join('')}`));
+const lines = [['Confusing website?', 'We make it clear.'], ['Slow to open?', 'We make it fast.'], ['Hard to use on a phone?', 'We fix that.'], ['Send us your link.', 'We do the rest.']];
+write('tagline2.svg', taglineBanner({ svg, mono, lines }));
 
 // ---------- section titles ----------
 const title = (id, t, sub) => write(`t-${id}.svg`, svg(1200, 130, t, `${panel(1200, 130, 18)}
@@ -116,7 +96,7 @@ const lightMap = [
   ['#E2FF7A', '#4d6b00'], ['#2FE0B0', '#0b8f78'], ['#3DE08A', '#0a8f4f'],
   ['#03120A', '#e6f6ed'], ['#2EBD74', '#0a8f4f'], ['#B5D86A', '#4d6b00'],
 ];
-for (const f of ['divider', 'tagline', 't-why', 't-work', 't-process', 't-stack', 'stats', 'why', 'process', 'stack']) {
+for (const f of ['divider', 'tagline2', 't-why', 't-work', 't-process', 't-stack', 'stats', 'why', 'process', 'stack']) {
   let t = fs.readFileSync(out + f + '.svg', 'utf8');
   // keep the white dot/ring decorations only in the dark file; swap every themed colour here
   for (const [a, b] of lightMap) t = t.split(a).join(b);
