@@ -95,7 +95,7 @@ projects.forEach(([id, n, k, d, tags, c], i) => {
     x += w + 10;
     return s;
   }).join('');
-  write(`p-${id}.svg`, svg(560, CH, `${n}: ${k}`, `
+  write(`w-${id}.svg`, svg(560, CH, `${n}: ${k}`, `
 <clipPath id="r"><rect width="560" height="${CH}" rx="18"/></clipPath>
 <g clip-path="url(#r)"><rect width="560" height="${CH}" fill="url(#bg)"/><rect width="560" height="${CH}" fill="url(#d)"/>
 <g filter="url(#b)"><ellipse cx="480" cy="30" rx="130" ry="70" fill="${c}" fill-opacity=".28"><animateTransform attributeName="transform" type="translate" values="0 0;-60 30;0 0" dur="10s" repeatCount="indefinite"/></ellipse></g>
