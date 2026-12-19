@@ -78,11 +78,11 @@ write('why.svg', svg(1200, 290, 'Clear, polished, mobile-ready websites',
 
 // ---------- project cards ----------
 const projects = [
+  ['shiftline', 'Shiftline', 'Hospitality tool', 'Phone-friendly opening and closing checklists with PDF reports.', ['Next.js', 'React', 'TypeScript'], '#9BE564'],
   ['hotel', 'Hotel Hera Lodge', 'Hotel · Kathmandu', 'Official website of a hotel in Tilganga, Kathmandu.', ['Next.js 16', 'React 19', 'TypeScript'], '#2EBD74'],
   ['reservations', 'HHL Reservations', 'Guest bookings', 'Online guest reservations for Hotel Hera Lodge.', ['Next.js', 'PWA', 'Apps Script'], '#B5D86A'],
   ['teamredesign', 'Team Redesign', 'Redesign studio', 'Our own site: we redesign confusing websites, in plain words.', ['Next.js 16', 'React 19', 'TypeScript'], '#6EE7A8'],
   ['foldline', 'Foldline Studio', 'Sample project', 'A fictitious web design studio site, built as a sample.', ['Next.js 16', 'Tailwind 4'], '#3DE08A'],
-  ['shiftline', 'Shiftline', 'Hospitality tool', 'Phone-friendly opening and closing checklists with PDF reports.', ['Next.js', 'React', 'TypeScript'], '#9BE564'],
   ['pragati', 'Digital Pragati', 'Lead generation', 'Lead-gen sites for Nepali businesses in Australia and Nepal.', ['Next.js', 'Static site', 'Backend'], '#E2FF7A'],
   ['sitebazaar', 'SiteBazaar', 'Marketplace', 'A website marketplace styled like an auction house.', ['Next.js', 'shadcn/ui', 'GSAP'], '#6EE7A8'],
 ];
