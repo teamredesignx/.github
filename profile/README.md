@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/teamredesignx/.github/main/assets/hero.svg" width="100%" alt="Team Redesign: we redesign confusing websites. Send us your link and we will make it clear and easy to use." />
+  <img src="https://raw.githubusercontent.com/teamredesignx/.github/main/assets/masthead.svg" width="100%" alt="Team Redesign: we redesign confusing websites. Send us your link and we will make it clear and easy to use." />
 </p>
 
 <p align="center">

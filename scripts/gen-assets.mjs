@@ -4,7 +4,7 @@ import { orgHero, row, steps } from './ui.mjs';
 const out = 'assets/';
 const logoGif = fs.readFileSync(out + 'logo-hero.gif').toString('base64'); // built by scripts/build-logo.py
 
-fs.writeFileSync(out + 'hero.svg', orgHero({
+fs.writeFileSync(out + 'masthead.svg', orgHero({
   logoGif,
   lead: 'We redesign',
   accent: 'confusing websites.',
