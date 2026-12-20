@@ -5,7 +5,6 @@
 <p align="center">
   <a href="https://teamredesign.com"><b>teamredesign.com</b></a> &nbsp;·&nbsp;
   <a href="mailto:contact@teamredesign.com?subject=Website%20redesign">Start a project</a> &nbsp;·&nbsp;
-  <a href="https://www.tiktok.com/@teamredesignx">TikTok</a> &nbsp;·&nbsp;
   <a href="https://sazzadali.dev">Lead engineer</a>
 </p>
 
