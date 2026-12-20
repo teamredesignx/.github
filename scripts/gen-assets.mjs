@@ -1,104 +1,27 @@
-// Generates every SVG in ../assets. Run: node scripts/gen-assets.mjs
-// GitHub renders the org README ~850px wide, so images are shown at ~70% scale.
-// Type sizes below are chosen so text stays >= ~17px after that scaling.
+// Generates the SVGs used by profile/README.md. Run: node scripts/gen-assets.mjs
 import fs from 'fs';
-fs.mkdirSync('assets', { recursive: true });
+import { orgHero, row, steps } from './ui.mjs';
 const out = 'assets/';
-const font = `font-family="'Segoe UI',Helvetica,Arial,sans-serif"`;
-const mono = `font-family="'JetBrains Mono',Consolas,monospace"`;
-const defs = `<defs>
-<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#010403"/><stop offset="1" stop-color="#03120A"/></linearGradient>
-<linearGradient id="g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3DE08A"/><stop offset=".5" stop-color="#2FE0B0"/><stop offset="1" stop-color="#E2FF7A"/></linearGradient>
-<filter id="b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="55"/></filter>
-<pattern id="d" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#fff" fill-opacity=".09"/></pattern></defs>`;
-const svg = (w, h, label, body) => `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${defs}${body}</svg>`;
-const write = (name, s) => fs.writeFileSync(out + name, s);
-// greedy word wrap into lines of at most n characters
-const wrap = (text, n) => {
-  const lines = [];
-  let cur = '';
-  for (const w of text.split(' ')) {
-    if ((cur + ' ' + w).trim().length > n) { lines.push(cur); cur = w; } else cur = (cur + ' ' + w).trim();
-  }
-  if (cur) lines.push(cur);
-  return lines;
-};
-const panel = (w, h, r = 22, stroke = '#2EBD74') => `<rect x=".75" y=".75" width="${w - 1.5}" height="${h - 1.5}" rx="${r}" fill="none" stroke="${stroke}" stroke-opacity=".5" stroke-width="1.5"/>`;
+const logoGif = fs.readFileSync(out + 'logo-hero.gif').toString('base64'); // built by scripts/build-logo.py
 
-// ---------- header ----------
-// Animated logo (built by scripts/build-logo.py) is embedded so the hero stays a single image.
-import { heroBanner, taglineBanner } from './hero.mjs';
-const logoGif = fs.readFileSync(out + 'logo-hero.gif').toString('base64');
-write('hero.svg', heroBanner({ svg, font, mono, logoGif }));
+fs.writeFileSync(out + 'hero.svg', orgHero({
+  logoGif,
+  lead: 'We redesign',
+  accent: 'confusing websites.',
+  sub: "Send us your link. We'll make it clear and easy to use.",
+  ticks: ['Clear in five words', 'Easy on phones', 'Quick to open'],
+}));
 
-write('divider.svg', `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="20" viewBox="0 0 1200 20" role="presentation"><defs><linearGradient id="l" x1="0" x2="1"><stop offset="0" stop-color="#2EBD74" stop-opacity="0"/><stop offset=".5" stop-color="#2EBD74"/><stop offset="1" stop-color="#2EBD74" stop-opacity="0"/></linearGradient></defs><rect y="9" width="1200" height="2" fill="url(#l)"/><circle cy="10" r="4" fill="#B5D86A"><animate attributeName="cx" values="0;1200" dur="6s" repeatCount="indefinite"/></circle></svg>`);
-
-// ---------- rotating tagline ----------
-const lines = [['Confusing website?', 'We make it clear.'], ['Slow to open?', 'We make it fast.'], ['Hard to use on a phone?', 'We fix that.'], ['Send us your link.', 'We do the rest.']];
-write('tagline2.svg', taglineBanner({ svg, mono, lines }));
-
-// ---------- section titles ----------
-const title = (id, t, sub) => write(`t-${id}.svg`, svg(1200, 130, t, `${panel(1200, 130, 18)}
-<text x="600" y="62" text-anchor="middle" ${font} font-size="58" font-weight="800" fill="url(#g)">${t}</text>
-<text x="600" y="108" text-anchor="middle" ${font} font-size="30" font-weight="600" fill="#E2FF7A">${sub}</text>`));
-title('why', 'Why Teams Pick Us', 'Three things we obsess over');
-title('work', 'Recent Work', 'Live sites and apps we have shipped');
-title('process', 'How We Work', 'Three simple steps, no jargon');
-title('stack', 'Our Toolkit', 'Built for speed, motion &amp; accessibility');
-
-// ---------- stats ----------
-const stats = [['5', 'live projects'], ['Bilingual', 'builds available'], ['Mobile', 'first on every site']];
-write('numbers.svg', svg(1200, 200, '5 live projects, bilingual builds available, mobile first on every site',
-  stats.map(([big, small], i) => `<g transform="translate(${20 + i * 394} 10)">${panel(372, 180, 22)}<text x="186" y="98" text-anchor="middle" ${font} font-size="${big.length > 7 ? 60 : 76}" font-weight="800" fill="url(#g)">${big}</text><text x="186" y="150" text-anchor="middle" ${font} font-size="30" font-weight="600" fill="#fff">${small}</text></g>`).join('')));
-
-// ---------- why ----------
-const why = [['Clear', 'Plain words that say what you do and who you help.', '#3DE08A'], ['Polished', 'A modern design that matches your business.', '#2FE0B0'], ['Mobile-ready', 'Big buttons, short forms and quick to open.', '#E2FF7A']];
-write('why.svg', svg(1200, 290, 'Clear, polished, mobile-ready websites',
-  why.map(([t, d, c], i) => `<g transform="translate(${20 + i * 394} 10)">${panel(372, 270, 22, c)}<rect x="30" y="32" width="56" height="7" rx="3.5" fill="${c}"/><text x="30" y="106" ${font} font-size="50" font-weight="800" fill="#fff">${t}</text>${wrap(d, 24).map((l, j) => `<text x="30" y="${156 + j * 38}" ${font} font-size="27" fill="#fff">${l}</text>`).join('')}</g>`).join('')));
-
-// Project cards (featured + grid + CTA) live in gen-cards.mjs: node scripts/gen-cards.mjs
-
-// ---------- process ----------
-const steps = [
-  ['01', 'Send', 'Email us your link', 'and what bothers you'],
-  ['02', 'Redesign', 'We find what is confusing', 'and rebuild it clearly'],
-  ['03', 'Go live', 'We put it online and', 'check it all works'],
+const work = [
+  ['shiftline', 'Shiftline', 'Digital shift checklists for hospitality teams. PDF reports, no logins.', 'Next.js · React · TypeScript', 'shiftline.teamredesign.com', '#B5D86A'],
+  ['hotel', 'Hotel Hera Lodge', 'Official website of a hotel in Tilganga, Kathmandu.', 'Next.js · React · TypeScript', 'hotelheralodge.com', '#3DE08A'],
+  ['reservations', 'HHL Reservations', 'Online guest reservations for Hotel Hera Lodge.', 'Next.js · PWA · Apps Script', 'reserve.hotelheralodge.com', '#6EE7A8'],
+  ['teamredesign', 'Team Redesign', 'Website redesign studio. We redesign confusing websites.', 'Next.js · React · TypeScript', 'teamredesign.com', '#E2FF7A'],
 ];
-write('process.svg', svg(1200, 290, 'Process: send us your link, we redesign it, your new site goes live', `${panel(1200, 290)}
-<line x1="200" y1="64" x2="1000" y2="64" stroke="#3DE08A" stroke-opacity=".5" stroke-width="2" stroke-dasharray="4 8"><animate attributeName="stroke-dashoffset" from="0" to="-48" dur="4s" repeatCount="indefinite"/></line>
-${steps.map(([n, t, a, b], i) => { const cx = 200 + i * 400; return `<circle cx="${cx}" cy="64" r="36" fill="#03120A" stroke="#3DE08A" stroke-width="2.5"/><text x="${cx}" y="73" text-anchor="middle" ${mono} font-size="26" font-weight="700" fill="#E2FF7A">${n}</text><text x="${cx}" y="147" text-anchor="middle" ${font} font-size="38" font-weight="800" fill="#fff">${t}</text><text x="${cx}" y="195" text-anchor="middle" ${font} font-size="26" fill="#fff">${a}</text><text x="${cx}" y="231" text-anchor="middle" ${font} font-size="26" fill="#fff">${b}</text>`; }).join('')}`));
+work.forEach(([id, title, desc, stack, domain, accent], i) => fs.writeFileSync(`${out}r-${id}.svg`, row({ n: i + 1, title, desc, stack, domain, accent })));
 
-// ---------- stack (two rows) ----------
-const rows = [['Next.js', 'React', 'TypeScript', 'Tailwind'], ['GSAP', 'Three.js', 'Astro', 'Vercel']];
-const pillRows = rows.map((row, ri) => {
-  const items = row.map((t) => ({ t, w: t.length * 17 + 60 }));
-  let sx = (1200 - items.reduce((a, b) => a + b.w + 16, -16)) / 2;
-  return items.map((it, i) => {
-    const s = `<g transform="translate(${sx} ${28 + ri * 82})"><rect width="${it.w}" height="64" rx="32" fill="#03120A" stroke="#3DE08A" stroke-opacity=".7" stroke-width="1.5"/><text x="${it.w / 2}" y="42" text-anchor="middle" ${mono} font-size="28" font-weight="700" fill="#fff">${it.t}</text></g>`;
-    sx += it.w + 16;
-    return s;
-  }).join('');
-}).join('');
-write('stack.svg', svg(1200, 192, `Toolkit: ${rows.flat().join(', ')}`, `${panel(1200, 192)}${pillRows}`));
-
-// ---------- footer ----------
-write('footer.svg', svg(1200, 260, 'Let us redesign your website', `<clipPath id="r"><rect width="1200" height="260" rx="22"/></clipPath><g clip-path="url(#r)"><rect width="1200" height="260" fill="url(#bg)"/><rect width="1200" height="260" fill="url(#d)"/><g filter="url(#b)"><ellipse cx="300" cy="230" rx="300" ry="90" fill="#2EBD74" fill-opacity=".3"><animateTransform attributeName="transform" type="translate" values="0 0;400 -20;0 0" dur="14s" repeatCount="indefinite"/></ellipse><ellipse cx="900" cy="20" rx="280" ry="80" fill="#6FAE3B" fill-opacity=".25"/></g>
-<text x="600" y="120" text-anchor="middle" ${font} font-size="68" font-weight="800" fill="url(#g)" letter-spacing="-1">Let's redesign your website.</text>
-<text x="600" y="190" text-anchor="middle" ${mono} font-size="34" font-weight="700" fill="#E2FF7A">contact@teamredesign.com</text></g>
-<rect x=".75" y=".75" width="1198.5" height="258.5" rx="22" fill="none" stroke="#2EBD74" stroke-opacity=".4" stroke-width="1.5"/>`));
-
-// ---------- light-theme variants ----------
-// The panel-style images have transparent backgrounds so they sit on GitHub's own page colour.
-// Dark text colours would vanish on a dark page (and vice versa), so each gets a -light twin;
-// the README serves it through <picture> + prefers-color-scheme.
-const lightMap = [
-  ['#ffffff', '#0b1f14'], ['#fff', '#0b1f14'],
-  ['#E2FF7A', '#4d6b00'], ['#2FE0B0', '#0b8f78'], ['#3DE08A', '#0a8f4f'],
-  ['#03120A', '#e6f6ed'], ['#2EBD74', '#0a8f4f'], ['#B5D86A', '#4d6b00'],
-];
-for (const f of ['divider', 'tagline2', 't-why', 't-work', 't-process', 't-stack', 'numbers', 'why', 'process', 'stack']) {
-  let t = fs.readFileSync(out + f + '.svg', 'utf8');
-  // keep the white dot/ring decorations only in the dark file; swap every themed colour here
-  for (const [a, b] of lightMap) t = t.split(a).join(b);
-  fs.writeFileSync(out + f + '-light.svg', t);
-}
+fs.writeFileSync(out + 'steps.svg', steps([
+  { n: '01', title: 'Send your link', desc: 'Email us the address of your website and what bothers you about it.' },
+  { n: '02', title: 'We redesign it', desc: 'We work out what is confusing, then design and build a better version.' },
+  { n: '03', title: 'Go live', desc: 'We put your new site online and check that everything works.' },
+]));
