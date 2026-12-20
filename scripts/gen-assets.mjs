@@ -47,8 +47,8 @@ title('process', 'How We Work', 'Three simple steps, no jargon');
 title('stack', 'Our Toolkit', 'Built for speed, motion &amp; accessibility');
 
 // ---------- stats ----------
-const stats = [['7', 'live projects'], ['EN + NE', 'bilingual builds'], ['Mobile', 'first on every site']];
-write('stats.svg', svg(1200, 200, '7 live projects, English and Nepali bilingual builds, mobile first on every site',
+const stats = [['5', 'live projects'], ['EN + NE', 'bilingual builds'], ['Mobile', 'first on every site']];
+write('metrics.svg', svg(1200, 200, '5 live projects, English and Nepali bilingual builds, mobile first on every site',
   stats.map(([big, small], i) => `<g transform="translate(${20 + i * 394} 10)">${panel(372, 180, 22)}<text x="186" y="98" text-anchor="middle" ${font} font-size="76" font-weight="800" fill="url(#g)">${big}</text><text x="186" y="150" text-anchor="middle" ${font} font-size="30" font-weight="600" fill="#fff">${small}</text></g>`).join('')));
 
 // ---------- why ----------
@@ -96,7 +96,7 @@ const lightMap = [
   ['#E2FF7A', '#4d6b00'], ['#2FE0B0', '#0b8f78'], ['#3DE08A', '#0a8f4f'],
   ['#03120A', '#e6f6ed'], ['#2EBD74', '#0a8f4f'], ['#B5D86A', '#4d6b00'],
 ];
-for (const f of ['divider', 'tagline2', 't-why', 't-work', 't-process', 't-stack', 'stats', 'why', 'process', 'stack']) {
+for (const f of ['divider', 'tagline2', 't-why', 't-work', 't-process', 't-stack', 'metrics', 'why', 'process', 'stack']) {
   let t = fs.readFileSync(out + f + '.svg', 'utf8');
   // keep the white dot/ring decorations only in the dark file; swap every themed colour here
   for (const [a, b] of lightMap) t = t.split(a).join(b);
