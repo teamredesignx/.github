@@ -16,7 +16,7 @@
 
 <p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/teamredesignx/.github/main/assets/divider-light.svg?v=4" /><img src="https://raw.githubusercontent.com/teamredesignx/.github/main/assets/divider.svg?v=4" width="100%" alt="" /></picture></p>
 
-<p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/teamredesignx/.github/main/assets/metrics-light.svg" /><img src="https://raw.githubusercontent.com/teamredesignx/.github/main/assets/metrics.svg" width="100%" alt="5 live projects, English and Nepali bilingual builds, mobile first on every site" /></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/teamredesignx/.github/main/assets/numbers-light.svg" /><img src="https://raw.githubusercontent.com/teamredesignx/.github/main/assets/numbers.svg" width="100%" alt="5 live projects, bilingual builds available, mobile first on every site" /></picture></p>
 
 <p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/teamredesignx/.github/main/assets/t-why-light.svg?v=4" /><img src="https://raw.githubusercontent.com/teamredesignx/.github/main/assets/t-why.svg?v=4" width="100%" alt="Why Teams Pick Us" /></picture></p>
 <p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/teamredesignx/.github/main/assets/why-light.svg?v=4" /><img src="https://raw.githubusercontent.com/teamredesignx/.github/main/assets/why.svg?v=4" width="100%" alt="Clear, polished, mobile-ready websites" /></picture></p>
